@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GyanSu Bio Quiz - Class 10</title>
+    <style>
+        body {
+            background-color: #3d2b1f; /* चॉकलेटी ग्रे */
+            color: #ffff00; /* चमकीला पीला */
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #ffff00;
+            padding-bottom: 10px;
+        }
+        .logo { font-size: 50px; font-weight: bold; }
+        .quiz-container {
+            flex: 1;
+            padding-top: 40px;
+            font-size: 42px; /* स्मार्टबोर्ड के लिए बड़े फोंट */
+        }
+        .question { margin-bottom: 30px; line-height: 1.4; }
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        button {
+            background-color: transparent;
+            color: #ffff00;
+            border: 3px solid #ffff00;
+            padding: 20px;
+            font-size: 32px;
+            cursor: pointer;
+            border-radius: 15px;
+            text-align: left;
+        }
+        button:hover { background-color: rgba(255, 255, 0, 0.1); }
+        .correct { background-color: #2ecc71 !important; color: white !important; border-color: #27ae60 !important; }
+        .handwriting-area {
+            height: 25%; /* लिखने के लिए 25% खाली जगह */
+            border-top: 2px dashed #ffff00;
+            background-color: rgba(255, 255, 0, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: rgba(255, 255, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">GyanSu Studio</div>
+        <div style="font-size: 30px;">जीव विज्ञान: मानव हृदय एवं कार्बन</div>
+    </div>
+
+    <div class="quiz-container" id="quiz">
+        <div class="question" id="quesText">प्रश्न 1: मानव हृदय में कितने कोष्ठक (Chambers) होते हैं?</div>
+        <div class="options">
+            <button onclick="check(this, false)">A) 2</button>
+            <button onclick="check(this, false)">B) 3</button>
+            <button onclick="check(this, true)">C) 4</button>
+            <button onclick="check(this, false)">D) 1</button>
+        </div>
+    </div>
+
+    <div class="handwriting-area">
+        -- डिजिटल पेन से लिखने के लिए खाली जगह (25%) --
+    </div>
+
+    <script>
+        function check(btn, isCorrect) {
+            if(isCorrect) {
+                btn.classList.add('correct');
+                alert("बिल्कुल सही जवाब!");
+            } else {
+                alert("गलत जवाब, फिर से प्रयास करें।");
+            }
+        }
+    </script>
+</body>
+</html>
